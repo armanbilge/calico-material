@@ -22,16 +22,22 @@ import calico.material.io.{*, given}
 
 object Demo extends IOWebApp:
   def render = div(
-    label(
-      "Material 3",
-      mdCheckbox { cb =>
-        cb.checked := true
-      },
+    div(
+      cls := "card",
+      div(cls := "card-title", "Buttons"),
+      div(
+        cls := "row",
+        mdOutlinedButton(b => "Back"),
+        mdFilledButton(b => "Next"),
+      ),
     ),
-    mdOutlinedButton { b =>
-      "Back"
-    },
-    mdFilledButton { b =>
-      "Next"
-    },
+    div(
+      cls := "card",
+      div(cls := "card-title", "Checkbox"),
+      label(
+        cls := "checkbox-row",
+        mdCheckbox(cb => cb.checked := true),
+        "Accept terms and conditions",
+      ),
+    ),
   )
