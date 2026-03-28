@@ -38,7 +38,7 @@ lazy val sandbox = project
       if (s.startsWith("@material/web"))
         s.replace(
           "@material/web",
-          "https://www.unpkg.com/@material/web@1.0.0-pre.16/",
+          "https://www.unpkg.com/@material/web@1.0.0-pre.16",
         ) + "?module"
       else
         s

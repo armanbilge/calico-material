@@ -26,16 +26,20 @@ import shapeless3.deriving.K0
 
 final class MdTag[F[_], E] private[material] (name: String)(using F: Async[F]):
 
-  def apply[M](mkModifier: E => M)(using M: Modifier[F, E, M]): Resource[F, E] =
-    build.toResource.flatTap(e => M.modify(mkModifier(e), e))
+  def apply[M](modifier: M)(using M: Modifier[F, E, M]): Resource[F, E] =
+    build.toResource.flatTap(M.modify(modifier, _))
 
   def apply[M <: Tuple](
-      mkModifiers: E => M,
+      modifiers: M,
   )(using inst: K0.ProductInstances[Modifier[F, E, _], M]): Resource[F, E] =
     build.toResource.flatTap { e =>
-      inst.foldLeft(mkModifiers(e))(Resource.pure(e)) {
+      inst.foldLeft(modifiers)(Resource.pure(e)) {
         [a] => (r: Resource[F, E], m: Modifier[F, E, a], a: a) => r.flatTap(m.modify(a, _))
       }
     }
+
+  /** Self-reference form; tuple bodies still work via Calico's tuple `Modifier` instances. */
+  def apply[M](mkModifier: E => M)(using M: Modifier[F, E, M]): Resource[F, E] =
+    build.toResource.flatTap(e => M.modify(mkModifier(e), e))
 
   private def build = F.delay(dom.document.createElement(name).asInstanceOf[E])
