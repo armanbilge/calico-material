@@ -28,10 +28,13 @@ object Demo extends IOWebApp:
         cb.checked := true
       },
     ),
-    mdOutlinedButton { b =>
-      "Back"
-    },
-    mdFilledButton { b =>
-      "Next"
-    },
+    mdOutlinedButton("Back"),
+    mdFilledButton("Next"),
+    label(
+      "Tuple (direct)",
+      mdFilledButton(
+        cls := "demo-filled",
+        "Filled + class",
+      ),
+    ),
   )
